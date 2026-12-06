@@ -22,6 +22,10 @@ The game provides the following uniforms to your shader:
 - `uTime`: used for time based animations
 - `uResolution`: the screen resolution
 - `uChannel0`: utility texture needed for some shaders
+- `uPrint`: called uPrint for backwards compatibility, ingame it's a number from 0-999 generated based on the print of the skin, can be used to make different variations per unit
+- `uTimeSinceLastKill` and `uTimeSinceLastShot`: time since last kill/shot in seconds, used to make the shader react to ingame events
+
+
 
 Feel free to add your own uniforms, but be aware that **we cannot guarantee they will be added to the game**. Contact us on Discord, and we can try to figure out a solution to make your shader work.
 
