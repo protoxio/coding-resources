@@ -232,7 +232,7 @@ select option:checked {
 
 .input-wrapper div {
     display: block;
-    width: calc(40% - 40px);
+    width: 100%;
     margin-right: 0;
     padding: 10px;
     padding-left: 14px;
@@ -260,7 +260,7 @@ select option:checked {
     -webkit-appearance: none;
     -moz-appearance: none;
 
-    width: 60%;
+    width: 20%;
     height: 17px;
     padding: 10px;
     padding-right: 14px;

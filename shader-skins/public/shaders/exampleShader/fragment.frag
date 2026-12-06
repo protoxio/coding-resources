@@ -12,17 +12,17 @@ varying vec2 vUv;
 void main() {
 
     // for parallax skins
-//    vec2 uv = ((gl_FragCoord.xy - uResolution.xy * .5) / uResolution.y) * scaling;
+    //    vec2 uv = ((gl_FragCoord.xy - uResolution.xy * .5) / uResolution.y) * scaling;
 
     //for non parallax skins
     vec2 uv = vUv * scaling;
 
-    vec3 col = vec3(0);
     vec2 gv = fract(uv * 10.) - .5;
     vec2 id = floor(uv);
 
     uv *= mat2(.707, -.707, .707, .707); uv *= 5.;
-    float d = length(gv); float m = smoothstep(.9, .9, d);
+    float d = length(gv);
+    float m = smoothstep(.9, .9, d);
     float t;
 
     for (float y = -1.; y <= 1.; y++) {
