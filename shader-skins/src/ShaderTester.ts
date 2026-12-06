@@ -19,6 +19,7 @@ import {
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import GuiManager from "./GuiManager";
+import {getRandomInt} from "./MathUtil";
 
 export default class ShaderTester {
 
@@ -43,6 +44,7 @@ export default class ShaderTester {
     lastTime: number;
     deltaTime: number;
     timeSinceLastKill: number;
+    timeSinceLastShot: number;
     print: number;
 
     animationMixer: AnimationMixer | undefined;
@@ -58,7 +60,7 @@ export default class ShaderTester {
             canvas: this.canvas,
             antialias: false,
             powerPreference: "high-performance",
-            precision: "lowp",
+            precision: "highp",
             alpha: true,
         });
 
@@ -110,6 +112,8 @@ export default class ShaderTester {
                 this.material.uniforms["uPrint"].value = this.print;
             }, () => {
                 this.timeSinceLastKill = 0;
+            },() => {
+                this.timeSinceLastShot = 0;
             }, () => {
                 this.shootAnimation?.reset().play();
             }, async (shader: string) => {
@@ -119,13 +123,14 @@ export default class ShaderTester {
                     await this.createMaterial();
                 }
             },
-            this.shaderName
+            this.shaderName,
         );
 
 
         this.lastTime = performance.now();
         this.deltaTime = 0;
         this.timeSinceLastKill = 0;
+        this.timeSinceLastShot = 0;
         this.print = 1;
 
         this.animate();
@@ -163,8 +168,9 @@ export default class ShaderTester {
             uTime: {value: 1}, // start with 1 to avoid potential divisions by 0
             uResolution: {value: new Vector2(window.innerWidth, window.innerHeight)},
             uChannel0: {value: this.texture ? this.texture : await this.textureLoader.loadAsync("./images/missing.png")},
-            uPrint: {value: 1},
-            uTimeSinceLastKill: {value: 0},
+            uPrint: {value: getRandomInt(0, 999)}, // same number range as ingame just random
+            uTimeSinceLastKill: {value: 99999},
+            uTimeSinceLastShot: {value: 99999},
         };
 
         const shaderMaterial = new ShaderMaterial({
@@ -177,7 +183,9 @@ export default class ShaderTester {
             // do not adjust this multiplier and scale the time in the shader instead
             uniforms.uTime.value += 1.2 * this.deltaTime;
             this.timeSinceLastKill += this.deltaTime;
+            this.timeSinceLastShot += this.deltaTime;
             uniforms.uTimeSinceLastKill.value = this.timeSinceLastKill;
+            uniforms.uTimeSinceLastShot.value = this.timeSinceLastShot;
         }
 
         this.mesh.material = shaderMaterial;

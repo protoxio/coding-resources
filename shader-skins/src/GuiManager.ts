@@ -1,4 +1,5 @@
 import {Weapon} from "./Weapons";
+import {clamp} from "./MathUtil";
 
 export default class GuiManager {
     elements: { [id: string]: HTMLElement | undefined } = {
@@ -6,6 +7,7 @@ export default class GuiManager {
         textureDropZone: undefined,
         textureInput: undefined,
         timeSinceLastKillReset: undefined,
+        timeSinceLastShotReset: undefined,
         printSelector: undefined,
         playShootAnimButton: undefined,
         shaderSelector: undefined,
@@ -18,6 +20,7 @@ export default class GuiManager {
         onTextureChange: (texture: string) => void,
         onPrintChange: (print: number) => void,
         onTimeSinceLastKillReset: () => void,
+        onTimeSinceLastShotReset: () => void,
         onPlayShoot: () => void,
         onShaderChange: (shader: string) => Promise<void>,
         initialShader: string
@@ -155,13 +158,20 @@ export default class GuiManager {
             onTimeSinceLastKillReset();
         });
 
+        const timeSinceLastShotResetButton = this.elements.timeSinceLastShotReset as HTMLButtonElement;
+
+        timeSinceLastShotResetButton.addEventListener("click", () => {
+            onTimeSinceLastShotReset();
+        });
+
         const printSelector = this.elements.printSelector as HTMLInputElement;
 
-        printSelector.addEventListener("input", () => {
-            const value = Math.floor(parseInt(printSelector.value));
+        printSelector.addEventListener("input", (ev) => {
+            const value = clamp(0, 999, Math.floor(parseInt(printSelector.value)));
             if (isFinite(value)) {
                 onPrintChange(value);
             }
+            (ev.target as HTMLInputElement).value = value.toString();
         });
 
 
